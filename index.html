@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pregunta Especial</title>
+  <!-- Importar Lobster desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: 'Lobster', cursive;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      position: relative;
+    }
+    h1 {
+      font-size: 3rem;
+      margin: auto;
+      border-right: 3px solid white; /* cursor */
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .dedicatoria {
+      position: absolute;
+      bottom: 60px;
+      font-size: 1.5rem;
+      color: #ccc;
+    }
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 1.2rem;
+      color: #aaa;
+    }
+    /* Estilo polaroid */
+    .polaroid {
+      position: absolute;
+      right: 50px;
+      bottom: 120px;
+      background: white;
+      padding: 10px 10px 40px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+      transform: rotate(-8deg);
+      width: 220px;
+      text-align: center;
+      font-family: 'Lobster', cursive;
+      font-size: 1.2rem;
+      color: #333;
+      transition: transform 0.3s ease;
+    }
+    .polaroid img {
+      width: 100%;
+      display: block;
+    }
+    /* Estilo tarjeta para QR */
+    .qr-card {
+      position: absolute;
+      top: 50px;
+      left: 50px; /* movido a la izquierda */
+      background: white;
+      padding: 10px 10px 20px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+      transform: rotate(8deg); /* inclinación hacia la derecha */
+      width: 150px;
+      text-align: center;
+      font-family: 'Lobster', cursive;
+      font-size: 1rem;
+      color: #333;
+      transition: transform 0.3s ease;
+    }
+    .qr-card img {
+      width: 100%;
+      display: block;
+    }
+    /* Efecto zoom al pasar el mouse */
+    .qr-card:hover {
+      transform: rotate(0deg) scale(1.2);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="titulo"></h1>
+
+  <div class="polaroid">
+    <img src="fotolyc.jpg" alt="">
+    <p>Mi razón de sonreír 💫</p>
+  </div>
+
+  <div class="qr-card">
+    <img src="qrcancion.png" alt="">
+    <p>Lo que no sé decir, lo expresa esta canción</p>
+  </div>
+
+  <div class="dedicatoria">Para: Laurita 💫</div>
+  <footer>De: Camilo 🗣️</footer>
+
+  <script>
+    const texto = "¿Puedo ser tu novio?";
+    const titulo = document.getElementById("titulo");
+    let i = 0;
+
+    // Sonido de máquina de escribir
+    const audio = new Audio("https://www.soundjay.com/mechanical/typewriter-key-1.mp3");
+
+    function escribir() {
+      if (i < texto.length) {
+        titulo.textContent += texto.charAt(i);
+        audio.currentTime = 0;
+        audio.play();
+        i++;
+        setTimeout(escribir, 150);
+      } else {
+        titulo.style.borderRight = "none";
+      }
+    }
+
+    escribir();
+  </script>
+
+</body>
+</html>
+
